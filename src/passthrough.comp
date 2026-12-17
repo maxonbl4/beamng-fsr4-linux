@@ -1,0 +1,24 @@
+#version 450
+// Stage 1.5: plain bilinear stretch of the game's render (Color) into its
+// upscaled output (Output). No temporal logic — just proves we can write to
+// the game's output correctly before FSR 4 goes in.
+
+layout(local_size_x = 8, local_size_y = 8) in;
+
+layout(set = 0, binding = 0) uniform sampler2D srcColor;
+layout(set = 0, binding = 1, rgba16f) uniform writeonly image2D dstImage;
+
+layout(push_constant) uniform Push {
+    vec2  invOut;     // 1 / output size
+    vec2  srcScale;   // render size / color texture size (UV space)
+    vec2  srcOffset;  // color subrect base / color texture size
+    uvec2 outSize;    // output rectangle to fill
+} pc;
+
+void main() {
+    uvec2 p = gl_GlobalInvocationID.xy;
+    if (p.x >= pc.outSize.x || p.y >= pc.outSize.y) return;
+    vec2 uv  = (vec2(p) + 0.5) * pc.invOut;
+    vec2 suv = pc.srcOffset + uv * pc.srcScale;
+    imageStore(dstImage, ivec2(p), textureLod(srcColor, suv, 0.0));
+}

@@ -1,0 +1,15 @@
+# Build output and runtime logs
+build/
+logs/
+*.ppm
+
+# Fetched by build.sh: Vulkan-Headers and AMD's FSR SDK (signed DLL under AMD's
+# license). Never commit them; every user downloads them from the official repos.
+third_party/
+*.dll
+
+# Per-user live settings, created by fsr4-env.sh on first run
+fsr4ngx.conf
+
+# Personal one-off helper (machine-specific Steam paths), not part of the project
+tools/set-steam-launch.sh

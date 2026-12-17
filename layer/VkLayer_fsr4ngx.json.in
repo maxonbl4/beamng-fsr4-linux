@@ -1,0 +1,11 @@
+{
+    "file_format_version": "1.2.0",
+    "layer": {
+        "name": "VK_LAYER_FSR4NGX_features",
+        "type": "GLOBAL",
+        "library_path": "@LIB@",
+        "api_version": "1.4.0",
+        "implementation_version": "1",
+        "description": "Enables the device features FSR 4 needs (cooperative matrix, float8, ...) on the game's VkDevice"
+    }
+}
