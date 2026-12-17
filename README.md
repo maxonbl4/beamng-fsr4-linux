@@ -1,4 +1,4 @@
-# beamng-fsr4
+# beamng-fsr4-linux
 
 AMD FSR 4 (the ML upscaler) in the **native Linux build of BeamNG.drive**, through the game's DLSS option. No Proton, no Wine.
 
@@ -25,8 +25,8 @@ AMD FSR 4 (the ML upscaler) in the **native Linux build of BeamNG.drive**, throu
 ## Install
 
 ```sh
-git clone https://github.com/maxonbl4/beamng-fsr4.git
-cd beamng-fsr4
+git clone https://github.com/maxonbl4/beamng-fsr4-linux.git
+cd beamng-fsr4-linux
 ./build.sh
 ```
 
@@ -40,13 +40,13 @@ cd beamng-fsr4
 Then in Steam: **BeamNG.drive → Properties → Launch Options**:
 
 ```
-/full/path/to/beamng-fsr4/run-beamng.sh %command%
+/full/path/to/beamng-fsr4-linux/run-beamng.sh %command%
 ```
 
 Other wrappers go in front of it, for example:
 
 ```
-gamemoderun /full/path/to/beamng-fsr4/run-beamng.sh %command%
+gamemoderun /full/path/to/beamng-fsr4-linux/run-beamng.sh %command%
 ```
 
 Start the game and pick **DLSS** in the game's upscaler setting. DLSS = FSR 4 now.
